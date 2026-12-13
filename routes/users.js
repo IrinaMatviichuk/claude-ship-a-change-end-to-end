@@ -32,4 +32,20 @@ router.post("/", (req, res) => {
   res.status(201).json(user);
 });
 
+// PUT /users — update a user; name and email are required
+router.put("/", (req, res) => {
+  const { id, name, email } = req.body;
+
+  if (!name || !email) {
+    return res.status(400).json({ error: "name and email are required" });
+  }
+
+  if (!id) {
+    return null;
+  }
+
+  const user = store.updateUser(req.body);
+  res.status(201).json(user);
+});
+
 module.exports = router;

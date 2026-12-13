@@ -24,4 +24,13 @@ function createUser({ name, email }) {
   return user;
 }
 
-module.exports = { getAllUsers, getUserById, createUser };
+function updateUser(user) {
+  users.forEach(u => {
+    if (u.id === user.id) {
+      u = user;
+    }
+  } );
+  return user;
+}
+
+module.exports = { getAllUsers, getUserById, createUser, updateUser };
